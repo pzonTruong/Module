@@ -1,0 +1,93 @@
+<!-- Phạm Trường Sơn - phamtruongsoncva@gmail.com - 0941240336 -->
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Xếp Hình 3x4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-200 min-h-screen flex items-center justify-center p-4">
+  <div class="bg-gray-100 p-8 rounded-2xl shadow-lg max-w-4xl w-full flex flex-col items-center gap-6">
+    <div>
+      <button id="startBtn" onclick="toggleGame()"
+        class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-8 py-2.5 rounded-lg text-lg transition duration-200 shadow">
+        Bắt đầu
+      </button>
+    </div>
+
+    <div class="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 w-full">
+      <div id="board" class="grid grid-cols-4 gap-3 bg-gray-200/60 p-4 rounded-2xl w-[460px] h-[345px]">
+      </div>
+      <div class="flex flex-col items-center gap-6 min-w-[180px]">
+        <div class="bg-emerald-100/70 border border-emerald-200 rounded-xl p-4 w-full text-center">
+          <div class="text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Đồng Hồ</div>
+          <div id="timer" class="text-3xl font-bold text-gray-800 tracking-wider">00:00</div>
+        </div>
+
+        <div
+          class="bg-gray-200/50 rounded-xl p-4 w-full text-center text-xs font-bold text-gray-700 flex flex-col items-center gap-3 border border-gray-300/40">
+          <div>Hướng Dẫn Di Chuyển</div>
+
+          <div class="flex flex-col items-center gap-1">
+            <div class="bg-white/80 rounded px-2 py-0.5 text-xs shadow-sm">↑</div>
+            <div class="flex gap-2">
+              <span class="bg-white/80 rounded px-2 py-0.5 shadow-sm">←</span>
+              <span class="bg-white/80 rounded px-2 py-0.5 shadow-sm">↓</span>
+              <span class="bg-white/80 rounded px-2 py-0.5 shadow-sm">→</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center gap-1 mt-1">
+            <div class="bg-white/80 rounded px-2.5 py-0.5 text-xs shadow-sm">W</div>
+            <div class="flex gap-2">
+              <span class="bg-white/80 rounded px-2 py-0.5 shadow-sm">A</span>
+              <span class="bg-white/80 rounded px-2 py-0.5 shadow-sm">S</span>
+              <span class="bg-white/80 rounded px-2 py-0.5 shadow-sm">D</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="winMsg" class="hidden text-2xl font-black text-red-600 animate-bounce tracking-wide">
+      YOU WIN!
+    </div>
+    <div class="w-full mt-2">
+      <h3 class="text-center font-bold text-gray-800 mb-3 text-sm">Lịch Sử Lượt Chơi</h3>
+      <div class="overflow-x-auto rounded-lg border border-gray-300/60 bg-white">
+        <table class="w-full text-center text-xs text-gray-700">
+          <thead class="bg-gray-200/80 text-gray-800 font-bold border-b border-gray-300">
+            <tr>
+              <th class="py-2.5 px-4 w-16">#</th>
+              <th class="py-2.5 px-4">Bước đi</th>
+              <th class="py-2.5 px-4">Thời Gian</th>
+            </tr>
+          </thead>
+          <tbody id="historyList" class="divide-y divide-gray-200">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
